@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Trading - Belajar Trading</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Belajar Trading</div>
+            <button class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="basics.html">Dasar Trading</a></li>
+                <li><a href="strategies.html">Strategi</a></li>
+                <li><a href="#quiz">Kuis</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar">
+            <ul>
+                <li><a href="index.html" onclick="closeMenu()">Beranda</a></li>
+                <li><a href="basics.html" onclick="closeMenu()">Dasar Trading</a></li>
+                <li><a href="strategies.html" onclick="closeMenu()">Strategi</a></li>
+                <li><a href="#quiz" onclick="closeMenu()">Kuis</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Kontak</a></li>
+            </ul>
+        </div>
+        <div class="overlay" onclick="closeMenu()"></div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Kuis Interaktif Trading</h1>
+            <p>Uji pengetahuan Anda tentang dunia trading dengan kuis menarik ini</p>
+            <div id="progress-container" style="display: none;">
+                <div id="progress-bar" style="width: 0%; height: 10px; background: var(--highlight-color); margin-top: 20px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="section">
+        <div class="container">
+            <div class="card-grid">
+                <div class="card" onclick="openModal('quiz-basics')">
+                    <h3>Kuis Dasar Trading</h3>
+                    <p>Uji pemahaman Anda tentang konsep dasar trading saham.</p>
+                    <button class="btn">Mulai Kuis Dasar</button>
+                </div>
+                <div class="card" onclick="openModal('quiz-technical')">
+                    <h3>Kuis Analisis Teknikal</h3>
+                    <p>Test pengetahuan Anda tentang grafik dan indikator teknikal.</p>
+                    <button class="btn">Mulai Kuis Teknikal</button>
+                </div>
+                <div class="card" onclick="openModal('quiz-strategies')">
+                    <h3>Kuis Strategi Trading</h3>
+                    <p>Uji pemahaman strategi trading yang telah dipelajari.</p>
+                    <button class="btn">Mulai Kuis Strategi</button>
+                </div>
+                <div class="card" onclick="openModal('quiz-psychology')">
+                    <h3>Kuis Psikologi Trading</h3>
+                    <p>Test pemahaman aspek mental dalam trading.</p>
+                    <button class="btn">Mulai Kuis Psikologi</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2025 Belajar Trading. Website ini didirikan oleh MTG (Menukung Trader Group). Semua hak dilindungi.</p>
+            <button class="btn" data-action="modal-contact">Hubungi Kami</button>
+        </div>
+    </footer>
+
+    <!-- Quiz Modals -->
+    <div id="quiz-basics" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Kuis Dasar Trading</h2>
+            <div id="question-1">
+                <h3>Pertanyaan 1: Apa itu trading saham?</h3>
+                <form>
+                    <label><input type="radio" name="q1" value="a"> Membeli saham dan menyimpannya selamanya</label><br>
+                    <label><input type="radio" name="q1" value="b"> Membeli dan menjual saham untuk mendapatkan keuntungan</label><br>
+                    <label><input type="radio" name="q1" value="c"> Memberikan pinjaman ke perusahaan</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="q1" data-correct="b">Jawab</button>
+                <div id="result-q1"></div>
+            </div>
+            <div id="question-2" style="display: none;">
+                <h3>Pertanyaan 2: Apa kepanjangan dari IHSG?</h3>
+                <form>
+                    <label><input type="radio" name="q2" value="a"> Indeks Harga Saham Gabungan</label><br>
+                    <label><input type="radio" name="q2" value="b"> Indeks Harga Saham Global</label><br>
+                    <label><input type="radio" name="q2" value="c"> Indeks Harga Saham Indonesia</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="q2" data-correct="a">Jawab</button>
+                <div id="result-q2"></div>
+            </div>
+            <div id="question-3" style="display: none;">
+                <h3>Pertanyaan 3: Apa yang dimaksud dengan stop loss?</h3>
+                <form>
+                    <label><input type="radio" name="q3" value="a"> Titik untuk menambah posisi</label><br>
+                    <label><input type="radio" name="q3" value="b"> Batas maksimal kerugian yang dapat diterima</label><br>
+                    <label><input type="radio" name="q3" value="c"> Titik untuk mengambil profit</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="q3" data-correct="b">Jawab</button>
+                <div id="result-q3"></div>
+            </div>
+            <button class="btn" id="next-q1" style="display: none;" onclick="showQuestion(2)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="next-q2" style="display: none;" onclick="showQuestion(3)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="finish-quiz" style="display: none;" data-action="progress">Selesai Kuis</button>
+        </div>
+    </div>
+
+    <div id="quiz-technical" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Kuis Analisis Teknikal</h2>
+            <div id="tech-question-1">
+                <h3>Pertanyaan 1: Apa fungsi utama moving average?</h3>
+                <form>
+                    <label><input type="radio" name="tq1" value="a"> Menunjukkan volume trading</label><br>
+                    <label><input type="radio" name="tq1" value="b"> Menunjukkan rata-rata harga dalam periode tertentu</label><br>
+                    <label><input type="radio" name="tq1" value="c"> Menunjukkan momentum harga</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="tq1" data-correct="b">Jawab</button>
+                <div id="result-tq1"></div>
+            </div>
+            <div id="tech-question-2" style="display: none;">
+                <h3>Pertanyaan 2: RSI dengan nilai di atas 70 menunjukkan kondisi?</h3>
+                <form>
+                    <label><input type="radio" name="tq2" value="a"> Oversold</label><br>
+                    <label><input type="radio" name="tq2" value="b"> Overbought</label><br>
+                    <label><input type="radio" name="tq2" value="c"> Netral</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="tq2" data-correct="b">Jawab</button>
+                <div id="result-tq2"></div>
+            </div>
+            <div id="tech-question-3" style="display: none;">
+                <h3>Pertanyaan 3: Support level adalah?</h3>
+                <form>
+                    <label><input type="radio" name="tq3" value="a"> Level harga yang sulit ditembus ke atas</label><br>
+                    <label><input type="radio" name="tq3" value="b"> Level harga yang sulit ditembus ke bawah</label><br>
+                    <label><input type="radio" name="tq3" value="c"> Level harga rata-rata</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="tq3" data-correct="b">Jawab</button>
+                <div id="result-tq3"></div>
+            </div>
+            <button class="btn" id="next-tq1" style="display: none;" onclick="showTechQuestion(2)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="next-tq2" style="display: none;" onclick="showTechQuestion(3)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="finish-tech-quiz" style="display: none;" data-action="progress">Selesai Kuis</button>
+        </div>
+    </div>
+
+    <div id="quiz-strategies" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Kuis Strategi Trading</h2>
+            <div id="strat-question-1">
+                <h3>Pertanyaan 1: Swing trading biasanya memegang posisi selama?</h3>
+                <form>
+                    <label><input type="radio" name="sq1" value="a"> Beberapa jam</label><br>
+                    <label><input type="radio" name="sq1" value="b"> Beberapa hari hingga minggu</label><br>
+                    <label><input type="radio" name="sq1" value="c"> Beberapa bulan hingga tahun</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="sq1" data-correct="b">Jawab</button>
+                <div id="result-sq1"></div>
+            </div>
+            <div id="strat-question-2" style="display: none;">
+                <h3>Pertanyaan 2: Breakout trading memanfaatkan?</h3>
+                <form>
+                    <label><input type="radio" name="sq2" value="a"> Pergerakan harga sideways</label><br>
+                    <label><input type="radio" name="sq2" value="b"> Momentum penembusan level kunci</label><br>
+                    <label><input type="radio" name="sq2" value="c"> Harga kembali ke rata-rata</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="sq2" data-correct="b">Jawab</button>
+                <div id="result-sq2"></div>
+            </div>
+            <div id="strat-question-3" style="display: none;">
+                <h3>Pertanyaan 3: Trend following mengikuti?</h3>
+                <form>
+                    <label><input type="radio" name="sq3" value="a"> Arah tren utama</label><br>
+                    <label><input type="radio" name="sq3" value="b"> Pergerakan kontra-tren</label><br>
+                    <label><input type="radio" name="sq3" value="c"> Fluktuasi acak</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="sq3" data-correct="a">Jawab</button>
+                <div id="result-sq3"></div>
+            </div>
+            <button class="btn" id="next-sq1" style="display: none;" onclick="showStratQuestion(2)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="next-sq2" style="display: none;" onclick="showStratQuestion(3)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="finish-strat-quiz" style="display: none;" data-action="progress">Selesai Kuis</button>
+        </div>
+    </div>
+
+    <div id="quiz-psychology" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Kuis Psikologi Trading</h2>
+            <div id="psych-question-1">
+                <h3>Pertanyaan 1: Revenge trading adalah?</h3>
+                <form>
+                    <label><input type="radio" name="pq1" value="a"> Trading untuk membalas dendam setelah rugi</label><br>
+                    <label><input type="radio" name="pq1" value="b"> Trading dengan strategi baru</label><br>
+                    <label><input type="radio" name="pq1" value="c"> Trading dengan leverage tinggi</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="pq1" data-correct="a">Jawab</button>
+                <div id="result-pq1"></div>
+            </div>
+            <div id="psych-question-2" style="display: none;">
+                <h3>Pertanyaan 2: Trading journal berguna untuk?</h3>
+                <form>
+                    <label><input type="radio" name="pq2" value="a"> Mencatat pengalaman trading</label><br>
+                    <label><input type="radio" name="pq2" value="b"> Menghitung pajak</label><br>
+                    <label><input type="radio" name="pq2" value="c"> Menganalisis portofolio</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="pq2" data-correct="a">Jawab</button>
+                <div id="result-pq2"></div>
+            </div>
+            <div id="psych-question-3" style="display: none;">
+                <h3>Pertanyaan 3: Overconfidence bias adalah?</h3>
+                <form>
+                    <label><input type="radio" name="pq3" value="a"> Terlalu percaya diri setelah beberapa kali untung</label><br>
+                    <label><input type="radio" name="pq3" value="b"> Takut mengambil risiko</label><br>
+                    <label><input type="radio" name="pq3" value="c"> Terlalu konservatif</label><br>
+                </form>
+                <button class="btn" data-action="quiz-check" data-question="pq3" data-correct="a">Jawab</button>
+                <div id="result-pq3"></div>
+            </div>
+            <button class="btn" id="next-pq1" style="display: none;" onclick="showPsychQuestion(2)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="next-pq2" style="display: none;" onclick="showPsychQuestion(3)">Pertanyaan Berikutnya</button>
+            <button class="btn" id="finish-psych-quiz" style="display: none;" data-action="progress">Selesai Kuis</button>
+        </div>
+    </div>
+
+    <div id="completion-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Selamat! 🎉</h2>
+            <p>Anda telah menyelesaikan kuis trading. Teruslah belajar dan praktikkan pengetahuan Anda!</p>
+            <button class="btn" onclick="closeModal('completion-modal')">Kembali ke Beranda</button>
+        </div>
+    </div>
+
+    <div id="modal-contact" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Hubungi Kami</h2>
+            <form id="contact-form" onsubmit="return validateForm('contact-form')">
+                <input type="text" placeholder="Nama" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Pesan" required></textarea>
+                <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Terima Kasih!</h2>
+            <p>Pesan Anda telah dikirim. Kami akan segera menghubungi Anda.</p>
+            <button class="btn" onclick="closeModal('success-modal')">Tutup</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/set-theory-sage.js"></script>
+    <script src="js/topology-titan.js"></script>
+    <script src="js/fibonacci-fool.js"></script>
+    <script src="js/moving-madness.js"></script>
+    <script src="js/rsi-rascal.js"></script>
+    <script src="js/bollinger-bandit.js"></script>
+    <script src="js/stochastic-silly.js"></script>
+    <script src="js/calculus-craze.js"></script>
+    <script src="js/geometry-guru.js"></script>
+    <script src="js/algebra-alchemy.js"></script>
+    <script src="js/trigonometry-tango.js"></script>
+    <script src="js/statistics-symphony.js"></script>
+    <script src="js/discrete-math-delight.js"></script>
+    <script src="js/probability-paradox.js"></script>
+    <script src="js/linear-algebra-labs.js"></script>
+    <script src="js/numerical-methods-nexus.js"></script>
+    <script src="js/macd-maverick.js"></script>
+    <script src="js/fibonacci-fanatic.js"></script>
+    <script src="js/volume-vigilante.js"></script>
+    <script src="js/ichimoku-insider.js"></script>
+    <script src="js/elliott-wave-expert.js"></script>
+    <script src="js/candlestick-champion.js"></script>
+    <script src="js/momentum-master.js"></script>
+    <script src="js/pattern-pioneer.js"></script>
+    <script src="js/support-resistance-sage.js"></script>
+    <script src="js/trend-tracker.js"></script>
+    <script src="js/volatility-vanguard.js"></script>
+    <script src="js/market-sentiment-scout.js"></script>
+    <script src="js/option-oracle.js"></script>
+    <script src="js/future-fortune.js"></script>
+    <script src="js/crypto-crusader.js"></script>
+    <script src="js/forex-fighter.js"></script>
+    <script src="js/commodity-commander.js"></script>
+    <script src="js/bond-baron.js"></script>
+    <script src="js/etf-emperor.js"></script>
+    <script src="js/derivative-duke.js"></script>
+    <script src="js/hedge-fund-hero.js"></script>
+    <script src="js/quant-queen.js"></script>
+    <script src="js/algo-architect.js"></script>
+    <script src="js/risk-royalty.js"></script>
+    <script src="js/animations/fade-in.js"></script>
+    <script src="js/animations/slide-left.js"></script>
+    <script src="js/animations/slide-right.js"></script>
+    <script src="js/animations/bounce.js"></script>
+    <script src="js/animations/scale.js"></script>
+    <script src="js/animations/rotate.js"></script>
+    <script src="js/animations/color-transition.js"></script>
+    <script src="js/animations/typing-effect.js"></script>
+    <script src="js/animations/progress-fill.js"></script>
+    <script src="js/animations/hover-glow.js"></script>
+    <script src="js/animations/wave.js"></script>
+    <script src="js/animations/stagger-fade.js"></script>
+    <script>
+        // Quiz navigation functions
+        function showQuestion(num) {
+            document.getElementById('question-' + (num-1)).style.display = 'none';
+            document.getElementById('question-' + num).style.display = 'block';
+        }
+
+        function showTechQuestion(num) {
+            document.getElementById('tech-question-' + (num-1)).style.display = 'none';
+            document.getElementById('tech-question-' + num).style.display = 'block';
+        }
+
+        function showStratQuestion(num) {
+            document.getElementById('strat-question-' + (num-1)).style.display = 'none';
+            document.getElementById('strat-question-' + num).style.display = 'block';
+        }
+
+        function showPsychQuestion(num) {
+            document.getElementById('psych-question-' + (num-1)).style.display = 'none';
+            document.getElementById('psych-question-' + num).style.display = 'block';
+        }
+
+        // Enhanced quiz checking with navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizButtons = document.querySelectorAll('[data-action="quiz-check"]');
+            quizButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-question');
+                    const correctAnswer = this.getAttribute('data-correct');
+                    checkAnswer(questionId, correctAnswer);
+
+                    // Show next button after correct answer
+                    setTimeout(() => {
+                        const resultDiv = document.getElementById('result-' + questionId);
+                        if (resultDiv.innerHTML.includes('benar')) {
+                            if (questionId === 'q1') {
+                                document.getElementById('next-q1').style.display = 'inline-block';
+                            } else if (questionId === 'q2') {
+                                document.getElementById('next-q2').style.display = 'inline-block';
+                            } else if (questionId === 'q3') {
+                                document.getElementById('finish-quiz').style.display = 'inline-block';
+                            } else if (questionId === 'tq1') {
+                                document.getElementById('next-tq1').style.display = 'inline-block';
+                            } else if (questionId === 'tq2') {
+                                document.getElementById('next-tq2').style.display = 'inline-block';
+                            } else if (questionId === 'tq3') {
+                                document.getElementById('finish-tech-quiz').style.display = 'inline-block';
+                            } else if (questionId === 'sq1') {
+                                document.getElementById('next-sq1').style.display = 'inline-block';
+                            } else if (questionId === 'sq2') {
+                                document.getElementById('next-sq2').style.display = 'inline-block';
+                            } else if (questionId === 'sq3') {
+                                document.getElementById('finish-strat-quiz').style.display = 'inline-block';
+                            } else if (questionId === 'pq1') {
+                                document.getElementById('next-pq1').style.display = 'inline-block';
+                            } else if (questionId === 'pq2') {
+                                document.getElementById('next-pq2').style.display = 'inline-block';
+                            } else if (questionId === 'pq3') {
+                                document.getElementById('finish-psych-quiz').style.display = 'inline-block';
+                            }
+                        }
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

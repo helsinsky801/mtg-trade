@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategi Trading - Belajar Trading</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Belajar Trading</div>
+            <button class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="basics.html">Dasar Trading</a></li>
+                <li><a href="#strategies">Strategi</a></li>
+                <li><a href="quiz.html">Kuis</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar">
+            <ul>
+                <li><a href="index.html" onclick="closeMenu()">Beranda</a></li>
+                <li><a href="basics.html" onclick="closeMenu()">Dasar Trading</a></li>
+                <li><a href="#strategies" onclick="closeMenu()">Strategi</a></li>
+                <li><a href="quiz.html" onclick="closeMenu()">Kuis</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Kontak</a></li>
+            </ul>
+        </div>
+        <div class="overlay" onclick="closeMenu()"></div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Strategi Trading Profesional</h1>
+            <p>Jelajahi berbagai strategi trading yang terbukti efektif di pasar saham</p>
+        </div>
+    </section>
+
+    <section id="strategies" class="section">
+        <div class="container">
+            <div class="card-grid">
+                <div class="card" onclick="openModal('modal-day-trading')">
+                    <h3>Day Trading</h3>
+                    <p>Strategi trading harian dengan membeli dan menjual dalam satu sesi perdagangan.</p>
+                    <button class="btn">Pelajari Day Trading</button>
+                </div>
+                <div class="card" onclick="openModal('modal-swing-trading')">
+                    <h3>Swing Trading</h3>
+                    <p>Memegang posisi selama beberapa hari hingga minggu untuk menangkap tren.</p>
+                    <button class="btn">Pelajari Swing Trading</button>
+                </div>
+                <div class="card" onclick="openModal('modal-position-trading')">
+                    <h3>Position Trading</h3>
+                    <p>Trading jangka panjang dengan memegang posisi selama berbulan-bulan.</p>
+                    <button class="btn">Pelajari Position Trading</button>
+                </div>
+                <div class="card" onclick="openModal('modal-scalping')">
+                    <h3>Scalping</h3>
+                    <p>Trading frekuensi tinggi dengan profit kecil per trade namun volume besar.</p>
+                    <button class="btn">Pelajari Scalping</button>
+                </div>
+                <div class="card" onclick="openModal('modal-breakout')">
+                    <h3>Breakout Trading</h3>
+                    <p>Memanfaatkan momentum breakout dari level resistance/support.</p>
+                    <button class="btn">Pelajari Breakout</button>
+                </div>
+                <div class="card" onclick="openModal('modal-mean-reversion')">
+                    <h3>Mean Reversion</h3>
+                    <p>Trading berdasarkan asumsi harga akan kembali ke rata-rata.</p>
+                    <button class="btn">Pelajari Mean Reversion</button>
+                </div>
+                <div class="card" onclick="openModal('modal-trend-following')">
+                    <h3>Trend Following</h3>
+                    <p>Mengikuti arah tren utama dengan menggunakan moving averages.</p>
+                    <button class="btn">Pelajari Trend Following</button>
+                </div>
+                <div class="card" onclick="openModal('modal-arbitrage')">
+                    <h3>Arbitrage</h3>
+                    <p>Memanfaatkan perbedaan harga di pasar yang berbeda untuk profit tanpa risiko.</p>
+                    <button class="btn">Pelajari Arbitrage</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2025 Belajar Trading. Website ini didirikan oleh MTG (Menukung Trader Group). Semua hak dilindungi.</p>
+            <button class="btn" data-action="modal-contact">Hubungi Kami</button>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-day-trading" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Day Trading Strategy</h2>
+            <p>Day trading adalah strategi di mana trader membuka dan menutup semua posisi dalam satu hari perdagangan.</p>
+            <h3>Keuntungan:</h3>
+            <ul>
+                <li>Tidak ada risiko overnight</li>
+                <li>Potensi profit harian</li>
+                <li>Fleksibilitas waktu</li>
+            </ul>
+            <h3>Kekurangan:</h3>
+            <ul>
+                <li>Komisi tinggi</li>
+                <li>Stres tinggi</li>
+                <li>Perlu fokus penuh</li>
+            </ul>
+            <h3>Tips Sukses:</h3>
+            <ul>
+                <li>Gunakan timeframe 5-15 menit</li>
+                <li>Target profit 0.5-1% per hari</li>
+                <li>Stop loss 0.5-1%</li>
+                <li>Batasi maksimal 3-5 trade per hari</li>
+            </ul>
+            <button class="btn">Coba Strategi Ini</button>
+        </div>
+    </div>
+
+    <div id="modal-swing-trading" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Swing Trading Strategy</h2>
+            <p>Swing trading memegang posisi selama beberapa hari hingga minggu untuk menangkap pergerakan harga jangka pendek.</p>
+            <h3>Ciri Khas:</h3>
+            <ul>
+                <li>Timeframe harian/mingguan</li>
+                <li>Menangkap swing up/down</li>
+                <li>Kombinasi teknikal & fundamental</li>
+            </ul>
+            <h3>Tools Utama:</h3>
+            <ul>
+                <li>Moving Averages (20, 50, 200)</li>
+                <li>RSI & MACD</li>
+                <li>Support & Resistance</li>
+                <li>Volume analysis</li>
+            </ul>
+            <h3>Risiko & Reward:</h3>
+            <ul>
+                <li>Risk: 1-2% per trade</li>
+                <li>Reward: 3-5% per trade</li>
+                <li>Win rate: 50-60%</li>
+            </ul>
+            <button class="btn">Pelajari Lebih Detail</button>
+        </div>
+    </div>
+
+    <div id="modal-position-trading" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Position Trading Strategy</h2>
+            <p>Position trading adalah strategi jangka panjang yang memegang posisi selama berbulan-bulan hingga bertahun-tahun.</p>
+            <h3>Karakteristik:</h3>
+            <ul>
+                <li>Timeframe mingguan/bulanan</li>
+                <li>Fokus pada tren jangka panjang</li>
+                <li>Analisis fundamental utama</li>
+                <li>Minimum holding 3-6 bulan</li>
+            </ul>
+            <h3>Keuntungan:</h3>
+            <ul>
+                <li>Stres rendah</li>
+                <li>Potensi return tinggi</li>
+                <li>Waktu trading minimal</li>
+            </ul>
+            <h3>Kekurangan:</h3>
+            <ul>
+                <li>Modal terikat lama</li>
+                <li>Risiko perubahan fundamental</li>
+                <li>Perlu kesabaran tinggi</li>
+            </ul>
+            <button class="btn">Strategi Jangka Panjang</button>
+        </div>
+    </div>
+
+    <div id="modal-scalping" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Scalping Strategy</h2>
+            <p>Scalping adalah strategi trading frekuensi tinggi dengan target profit kecil per trade namun volume trade yang besar.</p>
+            <h3>Ciri Khas:</h3>
+            <ul>
+                <li>Timeframe 1-5 menit</li>
+                <li>Target profit 0.1-0.5 pips</li>
+                <li>Volume trade tinggi (50-100+ per hari)</li>
+                <li>Fokus pada spread dan komisi rendah</li>
+            </ul>
+            <h3>Tools:</h3>
+            <ul>
+                <li>Level II quotes</li>
+                <li>Time & Sales</li>
+                <li>Fast execution platform</li>
+                <li>Multiple monitors</li>
+            </ul>
+            <h3>Risiko:</h3>
+            <ul>
+                <li>Kelelahan mental</li>
+                <li>Kesalahan eksekusi</li>
+                <li>Komisi tinggi</li>
+                <li>Perlu disiplin ekstrim</li>
+            </ul>
+            <button class="btn">Teknik Scalping</button>
+        </div>
+    </div>
+
+    <div id="modal-breakout" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Breakout Trading Strategy</h2>
+            <p>Breakout trading memanfaatkan momentum ketika harga berhasil menembus level resistance atau support penting.</p>
+            <h3>Jenis Breakout:</h3>
+            <ul>
+                <li><strong>Bullish Breakout:</strong> Harga tembus resistance</li>
+                <li><strong>Bearish Breakout:</strong> Harga tembus support</li>
+                <li><strong>Continuation Breakout:</strong> Breakout dalam tren</li>
+                <li><strong>Reversal Breakout:</strong> Breakout yang mengubah tren</li>
+            </ul>
+            <h3>Konfirmasi Breakout:</h3>
+            <ul>
+                <li>Volume meningkat</li>
+                <li>Candle besar dengan body panjang</li>
+                <li>Retest level breakout</li>
+                <li>Konfirmasi indikator</li>
+            </ul>
+            <h3>Risk Management:</h3>
+            <ul>
+                <li>Entry: Di atas resistance untuk bullish</li>
+                <li>Stop Loss: Di bawah resistance yang ditembus</li>
+                <li>Target: 2-3x risk atau next resistance</li>
+            </ul>
+            <button class="btn">Praktik Breakout</button>
+        </div>
+    </div>
+
+    <div id="modal-mean-reversion" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Mean Reversion Strategy</h2>
+            <p>Mean reversion didasarkan pada asumsi bahwa harga yang ekstrem akan kembali ke rata-rata historis.</p>
+            <h3>Konsep Dasar:</h3>
+            <ul>
+                <li>Harga berfluktuasi sekitar mean</li>
+                <li>Overbought akan kembali turun</li>
+                <li>Oversold akan kembali naik</li>
+                <li>Kontra-tren strategy</li>
+            </ul>
+            <h3>Indikator Utama:</h3>
+            <ul>
+                <li>RSI (overbought >70, oversold <30)</li>
+                <li>Bollinger Bands</li>
+                <li>Stochastic Oscillator</li>
+                <li>Williams %R</li>
+            </ul>
+            <h3>Timeframe:</h3>
+            <ul>
+                <li>15 menit - 4 jam</li>
+                <li>Cocok untuk sideways market</li>
+                <li>Hindari tren kuat</li>
+            </ul>
+            <h3>Entry Rules:</h3>
+            <ul>
+                <li>Beli di oversold + divergence</li>
+                <li>Jual di overbought + divergence</li>
+                <li>Konfirmasi dengan volume</li>
+            </ul>
+            <button class="btn">Strategi Mean Reversion</button>
+        </div>
+    </div>
+
+    <div id="modal-trend-following" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Trend Following Strategy</h2>
+            <p>Trend following adalah strategi mengikuti arah tren utama dengan asumsi "trend is your friend".</p>
+            <h3>Prinsip Utama:</h3>
+            <ul>
+                <li>"The trend is your friend"</li>
+                <li>Masuk sesuai arah tren</li>
+                <li>Keluar saat tren berbalik</li>
+                <li>Let profit run, cut losses</li>
+            </ul>
+            <h3>Konfirmasi Tren:</h3>
+            <ul>
+                <li>Higher highs, higher lows (uptrend)</li>
+                <li>Lower highs, lower lows (downtrend)</li>
+                <li>Moving averages alignment</li>
+                <li>Volume confirmation</li>
+            </ul>
+            <h3>Tools:</h3>
+            <ul>
+                <li>Moving Averages (50, 100, 200)</li>
+                <li>ADX (Average Directional Index)</li>
+                <li>Trend lines</li>
+                <li>Parabolic SAR</li>
+            </ul>
+            <h3>Entry Rules:</h3>
+            <ul>
+                <li>Uptrend: Beli di pullback ke MA support</li>
+                <li>Downtrend: Jual di rally ke MA resistance</li>
+                <li>Trailing stop untuk profit</li>
+            </ul>
+            <button class="btn">Ikuti Tren</button>
+        </div>
+    </div>
+
+    <div id="modal-arbitrage" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Arbitrage Strategy</h2>
+            <p>Arbitrage memanfaatkan perbedaan harga di pasar yang berbeda untuk mendapatkan profit tanpa risiko.</p>
+            <h3>Jenis Arbitrage:</h3>
+            <ul>
+                <li><strong>Spatial Arbitrage:</strong> Perbedaan harga antar bursa</li>
+                <li><strong>Temporal Arbitrage:</strong> Perbedaan harga antar waktu</li>
+                <li><strong>Statistical Arbitrage:</strong> Perbedaan harga antar instrumen terkait</li>
+                <li><strong>Triangular Arbitrage:</strong> Currency arbitrage</li>
+            </ul>
+            <h3>Contoh:</h3>
+            <ul>
+                <li>Saham ABC: Bursa A = Rp1000, Bursa B = Rp1010</li>
+                <li>Beli di A, jual di B = Profit Rp10 per saham</li>
+                <li>Risiko: Perubahan harga saat eksekusi</li>
+            </ul>
+            <h3>Tools Diperlukan:</h3>
+            <ul>
+                <li>Multi-broker accounts</li>
+                <li>Fast execution platform</li>
+                <li>Real-time price feeds</li>
+                <li>Automated trading software</li>
+            </ul>
+            <h3>Risiko:</h3>
+            <ul>
+                <li>Execution risk</li>
+                <li>Market volatility</li>
+                <li>Transaction costs</li>
+                <li>Regulatory changes</li>
+            </ul>
+            <button class="btn">Pelajari Arbitrage</button>
+        </div>
+    </div>
+
+    <div id="modal-contact" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Hubungi Kami</h2>
+            <form id="contact-form" onsubmit="return validateForm('contact-form')">
+                <input type="text" placeholder="Nama" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Pesan" required></textarea>
+                <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Terima Kasih!</h2>
+            <p>Pesan Anda telah dikirim. Kami akan segera menghubungi Anda.</p>
+            <button class="btn" onclick="closeModal('success-modal')">Tutup</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/set-theory-sage.js"></script>
+    <script src="js/topology-titan.js"></script>
+    <script src="js/fibonacci-fool.js"></script>
+    <script src="js/moving-madness.js"></script>
+    <script src="js/rsi-rascal.js"></script>
+    <script src="js/bollinger-bandit.js"></script>
+    <script src="js/stochastic-silly.js"></script>
+    <script src="js/calculus-craze.js"></script>
+    <script src="js/geometry-guru.js"></script>
+    <script src="js/algebra-alchemy.js"></script>
+    <script src="js/trigonometry-tango.js"></script>
+    <script src="js/statistics-symphony.js"></script>
+    <script src="js/discrete-math-delight.js"></script>
+    <script src="js/probability-paradox.js"></script>
+    <script src="js/linear-algebra-labs.js"></script>
+    <script src="js/numerical-methods-nexus.js"></script>
+    <script src="js/macd-maverick.js"></script>
+    <script src="js/fibonacci-fanatic.js"></script>
+    <script src="js/volume-vigilante.js"></script>
+    <script src="js/ichimoku-insider.js"></script>
+    <script src="js/elliott-wave-expert.js"></script>
+    <script src="js/candlestick-champion.js"></script>
+    <script src="js/momentum-master.js"></script>
+    <script src="js/pattern-pioneer.js"></script>
+    <script src="js/support-resistance-sage.js"></script>
+    <script src="js/trend-tracker.js"></script>
+    <script src="js/volatility-vanguard.js"></script>
+    <script src="js/market-sentiment-scout.js"></script>
+    <script src="js/option-oracle.js"></script>
+    <script src="js/future-fortune.js"></script>
+    <script src="js/crypto-crusader.js"></script>
+    <script src="js/forex-fighter.js"></script>
+    <script src="js/commodity-commander.js"></script>
+    <script src="js/bond-baron.js"></script>
+    <script src="js/etf-emperor.js"></script>
+    <script src="js/derivative-duke.js"></script>
+    <script src="js/hedge-fund-hero.js"></script>
+    <script src="js/quant-queen.js"></script>
+    <script src="js/algo-architect.js"></script>
+    <script src="js/risk-royalty.js"></script>
+    <script src="js/animations/fade-in.js"></script>
+    <script src="js/animations/slide-left.js"></script>
+    <script src="js/animations/slide-right.js"></script>
+    <script src="js/animations/bounce.js"></script>
+    <script src="js/animations/scale.js"></script>
+    <script src="js/animations/rotate.js"></script>
+    <script src="js/animations/color-transition.js"></script>
+    <script src="js/animations/typing-effect.js"></script>
+    <script src="js/animations/progress-fill.js"></script>
+    <script src="js/animations/hover-glow.js"></script>
+    <script src="js/animations/wave.js"></script>
+    <script src="js/animations/stagger-fade.js"></script>
+</body>
+</html>

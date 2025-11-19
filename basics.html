@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasar Trading - Belajar Trading</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Belajar Trading</div>
+            <button class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="#basics">Dasar Trading</a></li>
+                <li><a href="strategies.html">Strategi</a></li>
+                <li><a href="quiz.html">Kuis</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar">
+            <ul>
+                <li><a href="index.html" onclick="closeMenu()">Beranda</a></li>
+                <li><a href="#basics" onclick="closeMenu()">Dasar Trading</a></li>
+                <li><a href="strategies.html" onclick="closeMenu()">Strategi</a></li>
+                <li><a href="quiz.html" onclick="closeMenu()">Kuis</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Kontak</a></li>
+            </ul>
+        </div>
+        <div class="overlay" onclick="closeMenu()"></div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Dasar-Dasar Trading Saham</h1>
+            <p>Pahami konsep fundamental sebelum memulai perjalanan trading Anda</p>
+        </div>
+    </section>
+
+    <section id="basics" class="section">
+        <div class="container">
+            <div class="card-grid">
+                <div class="card" onclick="openModal('modal-what-trading')">
+                    <h3>Apa Itu Trading?</h3>
+                    <p>Pengertian dasar trading saham dan bagaimana cara kerjanya.</p>
+                    <button class="btn">Pelajari</button>
+                </div>
+                <div class="card" onclick="openModal('modal-markets')">
+                    <h3>Pasar Saham</h3>
+                    <p>Cara kerja bursa efek dan jenis-jenis instrumen trading.</p>
+                    <button class="btn">Jelajahi</button>
+                </div>
+                <div class="card" onclick="openModal('modal-analysis')">
+                    <h3>Analisis Teknikal</h3>
+                    <p>Grafik, indikator, dan pola yang digunakan dalam analisis.</p>
+                    <button class="btn">Analisis</button>
+                </div>
+                <div class="card" onclick="openModal('modal-fundamental')">
+                    <h3>Analisis Fundamental</h3>
+                    <p>Menganalisis nilai intrinsik perusahaan melalui laporan keuangan.</p>
+                    <button class="btn">Pelajari</button>
+                </div>
+                <div class="card" onclick="openModal('modal-risk')">
+                    <h3>Manajemen Risiko</h3>
+                    <p>Teknik mengelola risiko dan melindungi modal trading.</p>
+                    <button class="btn">Kelola Risiko</button>
+                </div>
+                <div class="card" onclick="openModal('modal-psychology')">
+                    <h3>Psikologi Trading</h3>
+                    <p>Menguasai emosi dan mindset yang benar dalam trading.</p>
+                    <button class="btn">Kuasai Mental</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2025 Belajar Trading. Website ini didirikan oleh MTG (Menukung Trader Group). Semua hak dilindungi.</p>
+            <button class="btn" data-action="modal-contact">Hubungi Kami</button>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-what-trading" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Apa Itu Trading Saham?</h2>
+            <p>Trading saham adalah kegiatan membeli dan menjual saham di bursa efek dengan tujuan mendapatkan keuntungan dari perubahan harga.</p>
+            <h3>Jenis Trading:</h3>
+            <ul>
+                <li><strong>Day Trading:</strong> Membeli dan menjual dalam satu hari perdagangan</li>
+                <li><strong>Swing Trading:</strong> Memegang posisi selama beberapa hari hingga minggu</li>
+                <li><strong>Position Trading:</strong> Memegang posisi dalam jangka waktu yang lebih lama</li>
+            </ul>
+            <button class="btn">Mengerti</button>
+        </div>
+    </div>
+
+    <div id="modal-markets" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Pasar Saham Indonesia</h2>
+            <p>Bursa Efek Indonesia (BEI) adalah tempat perdagangan saham di Indonesia.</p>
+            <h3>Indeks Utama:</h3>
+            <ul>
+                <li><strong>IHSG:</strong> Indeks Harga Saham Gabungan</li>
+                <li><strong>LQ45:</strong> Indeks 45 saham likuid</li>
+                <li><strong>IDX30:</strong> Indeks 30 saham unggulan</li>
+            </ul>
+            <h3>Jenis Instrumen:</h3>
+            <ul>
+                <li>Saham</li>
+                <li>Obligasi</li>
+                <li>ETF (Exchange Traded Fund)</li>
+                <li>Derivatif</li>
+            </ul>
+            <button class="btn">Pelajari Lebih Lanjut</button>
+        </div>
+    </div>
+
+    <div id="modal-analysis" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Analisis Teknikal</h2>
+            <p>Analisis teknikal menggunakan data historis harga dan volume untuk memprediksi pergerakan harga masa depan.</p>
+            <h3>Tools Utama:</h3>
+            <ul>
+                <li><strong>Grafik Candlestick:</strong> Pola harga dalam bentuk lilin</li>
+                <li><strong>Trend Lines:</strong> Garis tren naik/turun</li>
+                <li><strong>Support & Resistance:</strong> Level harga kunci</li>
+                <li><strong>Moving Averages:</strong> Rata-rata harga bergerak</li>
+            </ul>
+            <h3>Indikator Populer:</h3>
+            <ul>
+                <li>RSI (Relative Strength Index)</li>
+                <li>MACD (Moving Average Convergence Divergence)</li>
+                <li>Bollinger Bands</li>
+                <li>Stochastic Oscillator</li>
+            </ul>
+            <button class="btn">Praktikkan</button>
+        </div>
+    </div>
+
+    <div id="modal-fundamental" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Analisis Fundamental</h2>
+            <p>Analisis fundamental menilai nilai intrinsik perusahaan berdasarkan kondisi keuangan dan prospek bisnis.</p>
+            <h3>Faktor yang Dianalisis:</h3>
+            <ul>
+                <li><strong>Laporan Keuangan:</strong> Neraca, laba rugi, arus kas</li>
+                <li><strong>Rasio Keuangan:</strong> ROE, ROA, PER, PBV</li>
+                <li><strong>Manajemen:</strong> Kualitas tim pengelola</li>
+                <li><strong>Industri:</strong> Tren dan persaingan</li>
+                <li><strong>Ekonomi Makro:</strong> Inflasi, suku bunga, PDB</li>
+            </ul>
+            <button class="btn">Analisis Fundamental</button>
+        </div>
+    </div>
+
+    <div id="modal-risk" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Manajemen Risiko</h2>
+            <p>Manajemen risiko adalah kunci kesuksesan jangka panjang dalam trading.</p>
+            <h3>Prinsip Utama:</h3>
+            <ul>
+                <li><strong>Position Sizing:</strong> Ukuran posisi maksimal per trade</li>
+                <li><strong>Stop Loss:</strong> Batas kerugian yang dapat diterima</li>
+                <li><strong>Risk-Reward Ratio:</strong> Perbandingan risiko vs potensi keuntungan</li>
+                <li><strong>Diversifikasi:</strong> Tidak menaruh semua telur di satu keranjang</li>
+            </ul>
+            <h3>Aturan 2%:</h3>
+            <p>Jangan pernah merisikokan lebih dari 2% dari total modal per trade.</p>
+            <button class="btn">Terapkan Strategi</button>
+        </div>
+    </div>
+
+    <div id="modal-psychology" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Psikologi Trading</h2>
+            <p>Psikologi adalah aspek terpenting dalam trading. 90% kesuksesan trading adalah mental.</p>
+            <h3>Musuh Terbesar:</h3>
+            <ul>
+                <li><strong>Fear:</strong> Takut rugi sehingga tidak masuk posisi</li>
+                <li><strong>Greed:</strong> Tamak sehingga memegang posisi terlalu lama</li>
+                <li><strong>Overconfidence:</strong> Terlalu percaya diri setelah untung</li>
+                <li><strong>Revenge Trading:</strong> Trading emosional untuk balas dendam</li>
+            </ul>
+            <h3>Tips Menguasai Mental:</h3>
+            <ul>
+                <li>Ikuti trading plan dengan disiplin</li>
+                <li>Catat setiap trade (trading journal)</li>
+                <li>Ambil break saat emosi tinggi</li>
+                <li>Fokus pada proses, bukan hasil</li>
+            </ul>
+            <button class="btn">Kuasai Mental</button>
+        </div>
+    </div>
+
+    <div id="modal-contact" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Hubungi Kami</h2>
+            <form id="contact-form" onsubmit="return validateForm('contact-form')">
+                <input type="text" placeholder="Nama" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Pesan" required></textarea>
+                <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Terima Kasih!</h2>
+            <p>Pesan Anda telah dikirim. Kami akan segera menghubungi Anda.</p>
+            <button class="btn" onclick="closeModal('success-modal')">Tutup</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/fibonacci-fool.js"></script>
+    <script src="js/moving-madness.js"></script>
+    <script src="js/rsi-rascal.js"></script>
+    <script src="js/bollinger-bandit.js"></script>
+    <script src="js/stochastic-silly.js"></script>
+    <script src="js/calculus-craze.js"></script>
+    <script src="js/geometry-guru.js"></script>
+    <script src="js/algebra-alchemy.js"></script>
+    <script src="js/trigonometry-tango.js"></script>
+    <script src="js/statistics-symphony.js"></script>
+    <script src="js/discrete-math-delight.js"></script>
+    <script src="js/probability-paradox.js"></script>
+    <script src="js/linear-algebra-labs.js"></script>
+    <script src="js/numerical-methods-nexus.js"></script>
+    <script src="js/macd-maverick.js"></script>
+    <script src="js/fibonacci-fanatic.js"></script>
+    <script src="js/volume-vigilante.js"></script>
+    <script src="js/ichimoku-insider.js"></script>
+    <script src="js/elliott-wave-expert.js"></script>
+    <script src="js/candlestick-champion.js"></script>
+    <script src="js/momentum-master.js"></script>
+    <script src="js/pattern-pioneer.js"></script>
+    <script src="js/support-resistance-sage.js"></script>
+    <script src="js/trend-tracker.js"></script>
+    <script src="js/volatility-vanguard.js"></script>
+    <script src="js/market-sentiment-scout.js"></script>
+    <script src="js/option-oracle.js"></script>
+    <script src="js/future-fortune.js"></script>
+    <script src="js/crypto-crusader.js"></script>
+    <script src="js/forex-fighter.js"></script>
+    <script src="js/commodity-commander.js"></script>
+    <script src="js/bond-baron.js"></script>
+    <script src="js/etf-emperor.js"></script>
+    <script src="js/derivative-duke.js"></script>
+    <script src="js/hedge-fund-hero.js"></script>
+    <script src="js/quant-queen.js"></script>
+    <script src="js/algo-architect.js"></script>
+    <script src="js/risk-royalty.js"></script>
+    <script src="js/animations/fade-in.js"></script>
+    <script src="js/animations/slide-left.js"></script>
+    <script src="js/animations/slide-right.js"></script>
+    <script src="js/animations/bounce.js"></script>
+    <script src="js/animations/scale.js"></script>
+    <script src="js/animations/rotate.js"></script>
+    <script src="js/animations/color-transition.js"></script>
+    <script src="js/animations/typing-effect.js"></script>
+    <script src="js/animations/progress-fill.js"></script>
+    <script src="js/animations/hover-glow.js"></script>
+    <script src="js/animations/wave.js"></script>
+    <script src="js/animations/stagger-fade.js"></script>
+</body>
+</html>
